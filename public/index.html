@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10111a">
+    <title>Dashboard RPG Bot</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Beranda"><span class="brand-mark">R</span><span>Guild RPG</span></a>
+        <div class="guild-picker">
+          <label for="guild-select">SERVER</label>
+          <select id="guild-select" disabled><option>Memuat server…</option></select>
+        </div>
+        <nav id="navigation" aria-label="Pengaturan server">
+          <button class="nav-item active" data-page="overview">Ringkasan</button>
+          <button class="nav-item" data-page="welcome">Welcome &amp; goodbye</button>
+          <button class="nav-item" data-page="leveling">Leveling &amp; XP</button>
+          <button class="nav-item" data-page="rpg">RPG &amp; ekonomi</button>
+          <button class="nav-item" data-page="shop">Toko item</button>
+          <button class="nav-item" data-page="moderation">Moderasi &amp; AutoMod</button>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> Bot siap untuk dikonfigurasi</div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><p class="eyebrow">KONFIGURASI KOMUNITAS</p><h1 id="page-title">Ringkasan</h1></div>
+          <div class="account">
+            <span id="account-name">Belum masuk</span>
+            <button id="login-button" class="button secondary">Masuk dengan Discord</button>
+            <button id="logout-button" class="button secondary hidden">Keluar</button>
+          </div>
+        </header>
+        <div id="notice" class="notice hidden" role="status"></div>
+        <section id="login-view" class="login-card">
+          <div class="login-icon">✦</div>
+          <p class="eyebrow">SELAMAT DATANG</p>
+          <h2>Dashboard server kamu, dalam satu tempat.</h2>
+          <p>Masuk menggunakan Discord untuk mengatur welcome, leveling, moderasi, ekonomi, dan toko RPG.</p>
+          <a class="button primary" href="/auth/login">Lanjutkan dengan Discord</a>
+          <p class="small-note">Hanya server yang kamu kelola dan sudah mengundang bot yang akan ditampilkan.</p>
+        </section>
+        <section id="dashboard-view" class="hidden">
+          <div id="overview-page" class="page">
+            <div class="hero-card">
+              <div><p class="eyebrow">PUSAT KENDALI</p><h2>Komunitas berjalan. Petualangan dimulai.</h2><p>Atur fitur bot langsung dari dashboard; perubahan tersimpan per server.</p></div>
+              <div class="hero-glyph">✧</div>
+            </div>
+            <div class="stat-grid">
+              <article class="stat-card"><span>Anggota terlacak</span><strong id="stat-members">—</strong></article>
+              <article class="stat-card"><span>Total XP komunitas</span><strong id="stat-xp">—</strong></article>
+              <article class="stat-card"><span>Catatan moderasi</span><strong id="stat-cases">—</strong></article>
+            </div>
+            <article class="card"><p class="eyebrow">MULAI DI SINI</p><h3>Atur bot sesuai gaya server</h3><p>Pilih kategori di menu samping. Kanal, pesan, hadiah, aturan moderasi, dan katalog item dapat dikonfigurasi tanpa mengubah kode.</p></article>
+          </div>
+          <div id="settings-page" class="page hidden">
+            <form id="settings-form">
+              <div id="settings-fields"></div>
+              <div class="save-bar"><span>Pengaturan berlaku untuk server terpilih.</span><button class="button primary" type="submit">Simpan perubahan</button></div>
+            </form>
+          </div>
+        </section>
+        <footer>Guild RPG · Dashboard konfigurasi bot Discord</footer>
+      </main>
+    </div>
+  </body>
+</html>
