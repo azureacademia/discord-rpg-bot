@@ -2,7 +2,8 @@ import { SlashCommandBuilder, PermissionFlagsBits } from "discord.js";
 
 export const commands = [
   new SlashCommandBuilder().setName("profile").setDescription("Lihat profil RPG dan progres level."),
-  new SlashCommandBuilder().setName("daily").setDescription("Klaim hadiah harian berupa koin dan XP."),
+  new SlashCommandBuilder().setName("daily").setDescription("Klaim hadiah harian Credits dan XP."),
+  new SlashCommandBuilder().setName("quest").setDescription("Lihat quest harian dan hadiah RPG-mu."),
   new SlashCommandBuilder().setName("adventure").setDescription("Jelajahi dunia untuk mendapatkan hadiah."),
   new SlashCommandBuilder().setName("leaderboard").setDescription("Lihat 10 petualang teratas di server."),
   new SlashCommandBuilder().setName("shop").setDescription("Lihat item yang tersedia di toko server."),
@@ -14,6 +15,10 @@ export const commands = [
   new SlashCommandBuilder()
     .setName("dashboard")
     .setDescription("Buka dashboard konfigurasi server."),
+  new SlashCommandBuilder()
+    .setName("aitest")
+    .setDescription("Tes koneksi dan model AI yang dikonfigurasi.")
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
   new SlashCommandBuilder()
     .setName("warn")
     .setDescription("Beri peringatan kepada anggota.")

@@ -21,6 +21,10 @@ export const defaultGuildConfig = Object.freeze({
     dailyCoins: 100,
     dailyXp: 25,
     adventureCooldownSeconds: 3600,
+    questCreditReward: 15000,
+    questPointReward: 2500,
+    questBonusCreditReward: 100000,
+    questBonusPointReward: 15000,
   },
   moderation: {
     enabled: true,
@@ -63,6 +67,8 @@ export function validateGuildConfig(input) {
     ["leveling", "xpMin", 1, 500], ["leveling", "xpMax", 1, 500],
     ["leveling", "cooldownSeconds", 0, 3600], ["rpg", "dailyCoins", 0, 1000000],
     ["rpg", "dailyXp", 0, 1000000], ["rpg", "adventureCooldownSeconds", 0, 86400],
+    ["rpg", "questCreditReward", 0, 100000000], ["rpg", "questPointReward", 0, 100000000],
+    ["rpg", "questBonusCreditReward", 0, 100000000], ["rpg", "questBonusPointReward", 0, 100000000],
   ];
   for (const [section, field, min, max] of numberFields) {
     const value = config[section][field];

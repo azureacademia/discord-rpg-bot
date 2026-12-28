@@ -13,12 +13,17 @@ test("dashboard serves the app and protects server APIs before login", async () 
     const root = await fetch(`http://127.0.0.1:${address.port}/`);
     assert.equal(root.status, 200);
     assert.match(root.headers.get("content-security-policy"), /default-src 'self'/);
-    assert.match(await root.text(), /Dashboard RPG Bot/);
+    const html = await root.text();
+    assert.match(html, /GUILDVERSE/);
+    assert.match(html, /Quote Studio/);
+    assert.match(html, /Guild Companion/);
 
     const session = await fetch(`http://127.0.0.1:${address.port}/api/session`);
     assert.deepEqual(await session.json(), { authenticated: false });
     const guilds = await fetch(`http://127.0.0.1:${address.port}/api/guilds`);
     assert.equal(guilds.status, 401);
+    const assistant = await fetch(`http://127.0.0.1:${address.port}/api/assistant`, { method: "POST" });
+    assert.equal(assistant.status, 401);
   } finally {
     server.close();
     await once(server, "close");

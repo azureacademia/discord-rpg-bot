@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
+import { aiProviderSummary, generateAiResponse } from "./ai.js";
 import { getGuildConfig, saveGuildConfig } from "./database.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -218,8 +219,23 @@ app.get("/api/guilds/:guildId/stats", requireSession, (request, response, next) 
     const { database } = request.app.locals;
     const members = database.prepare("SELECT COUNT(*) AS count FROM member_stats WHERE guild_id = ?").get(guildId).count;
     const totalXp = database.prepare("SELECT COALESCE(SUM(xp), 0) AS total FROM member_stats WHERE guild_id = ?").get(guildId).total;
+    const totalCredits = database.prepare("SELECT COALESCE(SUM(coins), 0) AS total FROM member_stats WHERE guild_id = ?").get(guildId).total;
+    const totalActivityPoints = database.prepare("SELECT COALESCE(SUM(activity_points), 0) AS total FROM member_stats WHERE guild_id = ?").get(guildId).total;
     const cases = database.prepare("SELECT COUNT(*) AS count FROM moderation_cases WHERE guild_id = ?").get(guildId).count;
-    response.json({ trackedMembers: members, totalXp, moderationCases: cases });
+    response.json({ trackedMembers: members, totalXp, totalCredits, totalActivityPoints, moderationCases: cases });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post("/api/assistant", requireSession, requireCsrf, async (request, response, next) => {
+  const prompt = request.body?.prompt;
+  if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 600) {
+    return response.status(400).json({ error: "Pesan harus berisi 1-600 karakter." });
+  }
+  if (!aiProviderSummary().some((provider) => provider.configured)) return response.json({ demo: true });
+  try {
+    response.json(await generateAiResponse(prompt.trim()));
   } catch (error) {
     next(error);
   }

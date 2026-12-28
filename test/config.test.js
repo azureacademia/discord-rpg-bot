@@ -26,3 +26,9 @@ test("rejects duplicate shop item IDs", () => {
   config.shop.items.push({ ...config.shop.items[0] });
   assert.throws(() => validateGuildConfig(config), /ID unik/);
 });
+
+test("validates configurable daily quest rewards", () => {
+  const config = structuredClone(defaultGuildConfig);
+  config.rpg.questPointReward = -1;
+  assert.throws(() => validateGuildConfig(config), /questPointReward/);
+});

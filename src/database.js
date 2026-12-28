@@ -21,10 +21,13 @@ database.exec(`
     user_id TEXT NOT NULL,
     xp INTEGER NOT NULL DEFAULT 0,
     coins INTEGER NOT NULL DEFAULT 0,
+    activity_points INTEGER NOT NULL DEFAULT 0,
     last_message_at INTEGER NOT NULL DEFAULT 0,
     last_daily_at INTEGER NOT NULL DEFAULT 0,
     last_adventure_at INTEGER NOT NULL DEFAULT 0,
     inventory_json TEXT NOT NULL DEFAULT '{}',
+    daily_quest_day TEXT NOT NULL DEFAULT '',
+    daily_quests_json TEXT NOT NULL DEFAULT '{}',
     PRIMARY KEY (guild_id, user_id)
   );
   CREATE TABLE IF NOT EXISTS moderation_cases (
@@ -37,6 +40,17 @@ database.exec(`
     created_at INTEGER NOT NULL
   );
 `);
+
+const memberColumns = new Set(database.prepare("PRAGMA table_info(member_stats)").all().map((column) => column.name));
+if (!memberColumns.has("activity_points")) {
+  database.exec("ALTER TABLE member_stats ADD COLUMN activity_points INTEGER NOT NULL DEFAULT 0");
+}
+if (!memberColumns.has("daily_quest_day")) {
+  database.exec("ALTER TABLE member_stats ADD COLUMN daily_quest_day TEXT NOT NULL DEFAULT ''");
+}
+if (!memberColumns.has("daily_quests_json")) {
+  database.exec("ALTER TABLE member_stats ADD COLUMN daily_quests_json TEXT NOT NULL DEFAULT '{}'");
+}
 
 const defaultJson = JSON.stringify(defaultGuildConfig);
 const selectConfig = database.prepare("SELECT config_json FROM guild_config WHERE guild_id = ?");
@@ -64,6 +78,90 @@ export function getMemberStats(guildId, userId) {
   return database.prepare("SELECT * FROM member_stats WHERE guild_id = ? AND user_id = ?").get(guildId, userId);
 }
 
+export function dailyQuestDay(now = Date.now()) {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+const questObjectives = ["chat", "daily", "adventure"];
+const emptyQuestProgress = () => ({ chat: false, daily: false, adventure: false, bonusRewarded: false });
+
+function readDailyQuestState(guildId, userId, now) {
+  const stats = getMemberStats(guildId, userId);
+  const day = dailyQuestDay(now);
+  if (stats.daily_quest_day !== day) {
+    database.prepare("UPDATE member_stats SET daily_quest_day = ?, daily_quests_json = '{}' WHERE guild_id = ? AND user_id = ?")
+      .run(day, guildId, userId);
+    return { stats: getMemberStats(guildId, userId), day, progress: emptyQuestProgress() };
+  }
+  return { stats, day, progress: { ...emptyQuestProgress(), ...JSON.parse(stats.daily_quests_json) } };
+}
+
+export function getDailyQuestStatus(guildId, userId, now = Date.now()) {
+  const { stats, day, progress } = readDailyQuestState(guildId, userId, now);
+  return {
+    day,
+    progress,
+    completedCount: questObjectives.filter((objective) => progress[objective]).length,
+    credits: stats.coins,
+    activityPoints: stats.activity_points,
+  };
+}
+
+export function completeDailyQuestObjective(guildId, userId, objective, config, now = Date.now()) {
+  if (!questObjectives.includes(objective)) throw new TypeError("Objective quest harian tidak valid.");
+  database.exec("BEGIN IMMEDIATE");
+  try {
+    const { stats, day, progress } = readDailyQuestState(guildId, userId, now);
+    if (progress[objective]) {
+      database.exec("COMMIT");
+      return {
+        completed: false,
+        progress,
+        completedCount: questObjectives.filter((entry) => progress[entry]).length,
+        credits: stats.coins,
+        activityPoints: stats.activity_points,
+        creditReward: 0,
+        pointReward: 0,
+        bonus: false,
+      };
+    }
+
+    progress[objective] = true;
+    const completedCount = questObjectives.filter((entry) => progress[entry]).length;
+    const bonus = completedCount === questObjectives.length && !progress.bonusRewarded;
+    if (bonus) progress.bonusRewarded = true;
+    const creditReward = config.rpg.questCreditReward + (bonus ? config.rpg.questBonusCreditReward : 0);
+    const pointReward = config.rpg.questPointReward + (bonus ? config.rpg.questBonusPointReward : 0);
+    database.prepare(`
+      UPDATE member_stats
+      SET coins = coins + ?, activity_points = activity_points + ?, daily_quest_day = ?, daily_quests_json = ?
+      WHERE guild_id = ? AND user_id = ?
+    `).run(creditReward, pointReward, day, JSON.stringify(progress), guildId, userId);
+    const updated = getMemberStats(guildId, userId);
+    database.exec("COMMIT");
+    return {
+      completed: true,
+      progress,
+      completedCount,
+      credits: updated.coins,
+      activityPoints: updated.activity_points,
+      creditReward,
+      pointReward,
+      bonus,
+    };
+  } catch (error) {
+    database.exec("ROLLBACK");
+    throw error;
+  }
+}
+
 export function awardMessageXp(guildId, userId, config, now, amount) {
   ensureMember(guildId, userId);
   const stats = getMemberStats(guildId, userId);
@@ -78,8 +176,9 @@ export function awardMessageXp(guildId, userId, config, now, amount) {
 export function claimDaily(guildId, userId, config, now = Date.now()) {
   ensureMember(guildId, userId);
   const stats = getMemberStats(guildId, userId);
-  const nextClaimAt = stats.last_daily_at + 24 * 60 * 60 * 1000;
-  if (now < nextClaimAt) return { claimed: false, nextClaimAt };
+  const currentDay = dailyQuestDay(now);
+  const nextClaimAt = Date.parse(`${currentDay}T17:00:00.000Z`);
+  if (dailyQuestDay(stats.last_daily_at) === currentDay) return { claimed: false, nextClaimAt };
   const xp = stats.xp + config.rpg.dailyXp;
   const coins = stats.coins + config.rpg.dailyCoins;
   database.prepare("UPDATE member_stats SET xp = ?, coins = ?, last_daily_at = ? WHERE guild_id = ? AND user_id = ?")
@@ -100,7 +199,7 @@ export function runAdventure(guildId, userId, config, now, reward) {
 }
 
 export function getLeaderboard(guildId, limit = 10) {
-  return database.prepare("SELECT user_id, xp, coins FROM member_stats WHERE guild_id = ? ORDER BY xp DESC, coins DESC LIMIT ?")
+  return database.prepare("SELECT user_id, xp, coins, activity_points FROM member_stats WHERE guild_id = ? ORDER BY xp DESC, coins DESC LIMIT ?")
     .all(guildId, limit);
 }
 

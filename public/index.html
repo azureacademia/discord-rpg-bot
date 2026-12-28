@@ -4,67 +4,65 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10111a">
-    <title>Dashboard RPG Bot</title>
+    <meta name="description" content="Dashboard lengkap untuk mengelola komunitas Discord dan petualangan RPG.">
+    <title>Guild RPG · Command Center</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
     <div class="shell">
       <aside class="sidebar">
-        <a class="brand" href="/" aria-label="Beranda"><span class="brand-mark">R</span><span>Guild RPG</span></a>
-        <div class="guild-picker">
-          <label for="guild-select">SERVER</label>
-          <select id="guild-select" disabled><option>Memuat server…</option></select>
-        </div>
-        <nav id="navigation" aria-label="Pengaturan server">
-          <button class="nav-item active" data-page="overview">Ringkasan</button>
-          <button class="nav-item" data-page="welcome">Welcome &amp; goodbye</button>
-          <button class="nav-item" data-page="leveling">Leveling &amp; XP</button>
-          <button class="nav-item" data-page="rpg">RPG &amp; ekonomi</button>
-          <button class="nav-item" data-page="shop">Toko item</button>
-          <button class="nav-item" data-page="moderation">Moderasi &amp; AutoMod</button>
+        <a class="brand" href="/" aria-label="Beranda"><span class="brand-mark">✦</span><span>GUILD<span class="brand-light">VERSE</span></span></a>
+        <div class="guild-picker"><label for="guild-select">WORKSPACE</label><select id="guild-select" disabled><option>Memuat server…</option></select></div>
+        <nav id="navigation" aria-label="Navigasi dashboard">
+          <span class="nav-label">COMMAND CENTER</span>
+          <button class="nav-item active" data-page="overview"><span>◈</span> Ringkasan</button>
+          <span class="nav-label">KOMUNITAS</span>
+          <button class="nav-item" data-page="welcome"><span>✧</span> Welcome &amp; goodbye</button>
+          <button class="nav-item" data-page="leveling"><span>↗</span> Leveling &amp; XP</button>
+          <button class="nav-item" data-page="rpg"><span>⚔</span> RPG &amp; ekonomi</button>
+          <button class="nav-item" data-page="shop"><span>◇</span> Toko item</button>
+          <button class="nav-item" data-page="moderation"><span>⛨</span> Moderasi &amp; AutoMod</button>
+          <span class="nav-label">CREATIVE STUDIO</span>
+          <button class="nav-item" data-page="quotes"><span>❝</span> Quote Studio</button>
+          <button class="nav-item" data-page="assistant"><span>✦</span> AI companion <i class="new-tag">NEW</i></button>
         </nav>
-        <div class="sidebar-footer"><span class="status-dot"></span> Bot siap untuk dikonfigurasi</div>
+        <div class="sidebar-bottom"><div class="bot-status"><span class="status-dot"></span><span><b>Bot online</b><small>Semua sistem siap</small></span><span class="pulse"></span></div><div class="sidebar-footer">GUILDVERSE <span>v1.0</span></div></div>
       </aside>
       <main class="main">
         <header class="topbar">
-          <div><p class="eyebrow">KONFIGURASI KOMUNITAS</p><h1 id="page-title">Ringkasan</h1></div>
-          <div class="account">
-            <span id="account-name">Belum masuk</span>
-            <button id="login-button" class="button secondary">Masuk dengan Discord</button>
-            <button id="logout-button" class="button secondary hidden">Keluar</button>
-          </div>
+          <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="page-title">Ringkasan</strong></div>
+          <div class="account"><span class="topbar-date" id="today-label"></span><span id="account-name">Belum masuk</span><button id="login-button" class="button secondary">Masuk Discord <span>↗</span></button><button id="logout-button" class="button secondary hidden">Keluar</button></div>
         </header>
         <div id="notice" class="notice hidden" role="status"></div>
         <section id="login-view" class="login-card">
-          <div class="login-icon">✦</div>
-          <p class="eyebrow">SELAMAT DATANG</p>
-          <h2>Dashboard server kamu, dalam satu tempat.</h2>
-          <p>Masuk menggunakan Discord untuk mengatur welcome, leveling, moderasi, ekonomi, dan toko RPG.</p>
-          <a class="button primary" href="/auth/login">Lanjutkan dengan Discord</a>
-          <p class="small-note">Hanya server yang kamu kelola dan sudah mengundang bot yang akan ditampilkan.</p>
+          <div class="login-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span>✦</span></div>
+          <p class="eyebrow">YOUR GUILD, YOUR UNIVERSE</p><h2>Petualangan komunitas<br>dimulai dari sini.</h2>
+          <p>Satu command center untuk mengatur server Discord, menghidupkan dunia RPG, dan berkreasi bersama AI.</p>
+          <a class="button primary" href="/auth/login">Mulai dengan Discord <span>→</span></a>
+          <p class="small-note">Akses terbatas pada server yang kamu kelola dan sudah memasang bot.</p>
         </section>
         <section id="dashboard-view" class="hidden">
           <div id="overview-page" class="page">
-            <div class="hero-card">
-              <div><p class="eyebrow">PUSAT KENDALI</p><h2>Komunitas berjalan. Petualangan dimulai.</h2><p>Atur fitur bot langsung dari dashboard; perubahan tersimpan per server.</p></div>
-              <div class="hero-glyph">✧</div>
-            </div>
+            <div class="hero-card"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> YOUR COMMAND CENTER</p><h1>Bangun dunia.<br><span>Satukan komunitas.</span></h1><p>Semua yang dibutuhkan guild-mu, tersusun rapi di satu tempat.</p><button class="button hero-button" data-jump="welcome">Jelajahi pengaturan <span>→</span></button></div><div class="hero-visual" aria-hidden="true"><div class="planet planet-back"></div><div class="planet planet-main"><span>✦</span></div><div class="planet-ring"></div><i class="star star-a">✦</i><i class="star star-b">✧</i><i class="star star-c">·</i><div class="hero-orbit"></div><div class="hero-caption"><span>✦</span> ADVENTURE AWAITS</div></div><div class="hero-index">01 <span>—</span> 04</div></div>
+            <div class="section-heading"><div><p class="eyebrow">SERVER OVERVIEW</p><h2>Statistik komunitas</h2></div><span class="updated-label"><span class="live-dot"></span> Data tersinkron</span></div>
             <div class="stat-grid">
-              <article class="stat-card"><span>Anggota terlacak</span><strong id="stat-members">—</strong></article>
-              <article class="stat-card"><span>Total XP komunitas</span><strong id="stat-xp">—</strong></article>
-              <article class="stat-card"><span>Catatan moderasi</span><strong id="stat-cases">—</strong></article>
+              <article class="stat-card"><div class="stat-icon violet">♙</div><span>Anggota terlacak</span><strong id="stat-members">—</strong><small>Data member di database</small><div class="stat-spark spark-violet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="stat-card"><div class="stat-icon blue">↗</div><span>Total XP komunitas</span><strong id="stat-xp">—</strong><small>XP terkumpul semua member</small><div class="stat-spark spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="stat-card"><div class="stat-icon amber">◈</div><span>Total Credits</span><strong id="stat-credits">—</strong><small>Saldo RPG seluruh member</small><div class="stat-spark spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="stat-card"><div class="stat-icon violet">✧</div><span>Activity Points</span><strong id="stat-points">—</strong><small>Poin quest terkumpul</small><div class="stat-spark spark-violet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="stat-card"><div class="stat-icon amber">⛨</div><span>Catatan moderasi</span><strong id="stat-cases">—</strong><small>Riwayat tindakan tercatat</small><div class="stat-spark spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
             </div>
-            <article class="card"><p class="eyebrow">MULAI DI SINI</p><h3>Atur bot sesuai gaya server</h3><p>Pilih kategori di menu samping. Kanal, pesan, hadiah, aturan moderasi, dan katalog item dapat dikonfigurasi tanpa mengubah kode.</p></article>
+            <div class="overview-lower">
+              <article class="card activity-card"><div class="card-heading"><div><p class="eyebrow">QUICK ACCESS</p><h3>Pengaturan populer</h3></div><span class="heading-icon">↗</span></div><div class="quick-list"><button class="quick-link" data-jump="welcome"><span class="quick-icon q-purple">✧</span><span><b>Pesan sambutan</b><small>Atur kesan pertama guild</small></span><span class="quick-arrow">→</span></button><button class="quick-link" data-jump="leveling"><span class="quick-icon q-blue">↗</span><span><b>Leveling &amp; XP</b><small>Bangun progres komunitas</small></span><span class="quick-arrow">→</span></button><button class="quick-link" data-jump="moderation"><span class="quick-icon q-orange">⛨</span><span><b>Perlindungan server</b><small>Kelola AutoMod dan log</small></span><span class="quick-arrow">→</span></button></div></article>
+              <article class="card feature-card"><div class="feature-top"><span class="feature-symbol">✦</span><span class="feature-chip">AI POWERED</span></div><p class="eyebrow">GUILD COMPANION</p><h3>Butuh ide untuk<br>komunitasmu?</h3><p>Brainstorm event, tulis announcement, atau minta ide quest dengan AI companion.</p><button class="text-button" data-jump="assistant">Buka AI companion <span>→</span></button><div class="feature-decoration">✳</div></article>
+            </div>
           </div>
-          <div id="settings-page" class="page hidden">
-            <form id="settings-form">
-              <div id="settings-fields"></div>
-              <div class="save-bar"><span>Pengaturan berlaku untuk server terpilih.</span><button class="button primary" type="submit">Simpan perubahan</button></div>
-            </form>
-          </div>
+          <div id="settings-page" class="page hidden"><form id="settings-form"><div id="settings-fields"></div><div class="save-bar"><span><span class="save-dot"></span> Perubahan berlaku untuk server terpilih.</span><button class="button primary" type="submit">Simpan perubahan <span>→</span></button></div></form></div>
+          <div id="quotes-page" class="page hidden"><div class="studio-intro"><p class="eyebrow">CREATIVE STUDIO · 01</p><h1>Bikin kata-katamu<br><span>jadi sesuatu yang berarti.</span></h1><p>Rancang quote card yang layak dibagikan. Tulis kutipan, atur tipografi, warna, dan atmosfernya.</p></div><div class="quote-layout"><section class="card quote-controls"><div class="card-heading"><div><p class="eyebrow">EDITOR</p><h3>Susun quote-mu</h3></div><span class="heading-icon">✎</span></div><label class="field">Isi quote<textarea id="quote-text" maxlength="220" rows="4">Setiap petualangan hebat dimulai dari satu langkah berani.</textarea><small class="field-hint"><span id="quote-count">58</span>/220 karakter</small></label><label class="field">Nama penulis<input id="quote-author" maxlength="50" value="Petualang Guild"></label><div class="field"><span>Gaya visual</span><div class="theme-options"><button class="theme-option selected" type="button" data-theme="nebula"><span class="theme-swatch sw-nebula"></span>Nebula</button><button class="theme-option" type="button" data-theme="sunset"><span class="theme-swatch sw-sunset"></span>Sunset</button><button class="theme-option" type="button" data-theme="forest"><span class="theme-swatch sw-forest"></span>Forest</button><button class="theme-option" type="button" data-theme="mono"><span class="theme-swatch sw-mono"></span>Mono</button></div></div><label class="field">Font quote<select id="quote-font"><option value="serif">Editorial Serif</option><option value="sans">Modern Sans</option><option value="mono">Mono Space</option></select></label><label class="field">Ukuran font <span class="range-value" id="font-size-value">32px</span><input id="quote-font-size" class="range-input" type="range" min="22" max="46" value="32"></label><label class="toggle-row"><span><b>Tampilkan ornamen</b><small>Aksen dekoratif di quote card</small></span><input type="checkbox" id="quote-ornament" checked><span class="toggle-switch"></span></label><button id="download-quote" type="button" class="button primary full-button">Unduh quote card <span>↓</span></button></section><section class="quote-preview-wrap"><div class="preview-label"><span>LIVE PREVIEW</span><span class="live-dot"></span></div><div id="quote-preview" class="quote-preview theme-nebula"><div class="quote-glow"></div><div class="quote-orbit"></div><span class="quote-mark">“</span><div class="quote-preview-content"><p id="preview-quote">Setiap petualangan hebat dimulai dari satu langkah berani.</p><div class="quote-divider"></div><span id="preview-author">— Petualang Guild</span></div><span class="quote-spark">✦</span><span class="quote-watermark">GUILDVERSE · WORDS TO LIVE BY</span></div><p class="preview-caption">1080 × 1080 px · Siap dibagikan</p></section></div></div>
+          <div id="assistant-page" class="page hidden"><div class="studio-intro assistant-intro"><p class="eyebrow">CREATIVE STUDIO · 02</p><h1>Teman brainstorming<br><span>buat seluruh guild.</span></h1><p>Rancang ide event, announcement, quest RPG, atau konten komunitas lewat AI companion.</p></div><div class="assistant-layout"><section class="card chat-card"><div class="chat-header"><div class="assistant-avatar">✦</div><div><b>Guild Companion</b><small><span class="live-dot"></span> AI chat demo · selalu siap</small></div><button id="clear-chat" type="button" class="icon-button" aria-label="Bersihkan percakapan">↺</button></div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chat-message assistant-message"><span class="message-avatar">✦</span><div><small>GUILD COMPANION</small><p>Halo, petualang! Aku bisa bantu brainstorming event seru, menulis announcement, merancang quest RPG, atau menyusun ide untuk komunitasmu. Mau mulai dari mana?</p></div></div></div><form id="chat-form" class="chat-composer"><label class="sr-only" for="chat-input">Tulis pesan untuk Guild Companion</label><textarea id="chat-input" rows="1" maxlength="600" placeholder="Tanya sesuatu atau mulai brainstorming..." required></textarea><div class="composer-footer"><span>Shift + Enter untuk baris baru</span><button class="button primary send-button" type="submit" aria-label="Kirim pesan">↑</button></div></form></section><aside class="card prompt-card"><p class="eyebrow">IDE CEPAT</p><h3>Mulai dari sini</h3><p class="prompt-description">Pilih prompt untuk memulai percakapan.</p><button class="prompt-button" data-prompt="Bantu aku merancang event komunitas Discord yang seru untuk akhir pekan. Beri tema, aktivitas, dan cara mengajak member ikut serta."><span>✧</span><span><b>Ide event komunitas</b><small>Aktivitas yang bikin member aktif</small></span><span class="quick-arrow">↗</span></button><button class="prompt-button" data-prompt="Tulis announcement Discord yang hangat dan menarik untuk memperkenalkan update terbaru guild. Buat ringkas dan mudah dibaca."><span>◈</span><span><b>Tulis announcement</b><small>Pengumuman yang terasa personal</small></span><span class="quick-arrow">↗</span></button><button class="prompt-button" data-prompt="Rancang satu quest RPG Discord lengkap dengan judul, cerita singkat, tujuan, hadiah XP dan Credits, serta pesan quest yang siap diposting."><span>⚔</span><span><b>Rancang quest RPG</b><small>Misi baru untuk petualang</small></span><span class="quick-arrow">↗</span></button><button class="prompt-button" data-prompt="Buatkan 5 ide kategori dan nama channel Discord yang membantu komunitas terasa lebih hidup dan gampang dinavigasi."><span>✦</span><span><b>Inspirasi server</b><small>Tata ruang komunitasmu</small></span><span class="quick-arrow">↗</span></button><div class="ai-disclaimer"><span>ⓘ</span> AI companion memberikan respons demo lokal, bukan layanan AI eksternal.</div></aside></div></div>
         </section>
-        <footer>Guild RPG · Dashboard konfigurasi bot Discord</footer>
+        <footer>GUILDVERSE <span>·</span> Made for communities with a little bit of magic.</footer>
       </main>
     </div>
   </body>
